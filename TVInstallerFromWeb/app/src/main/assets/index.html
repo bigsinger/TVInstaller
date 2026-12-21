@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>传送到电视 · TVInstallerFromWeb</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:#192436;background:white;font:15px/1.5 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main,header{max-width:810px;margin:auto;padding:0 24px}
+header,.line,.row,.actions,button{display:flex;align-items:center;gap:12px}
+header,.line{justify-content:space-between}
+header{height:86px;border-bottom:1px solid #e4e9ef}
+strong{font-size:18px;display:flex;gap:10px;align-items:center}
+svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+strong svg{width:36px;height:36px;color:white;background:#306ee8;border-radius:8px;padding:5px}
+#state{white-space:nowrap;font-size:14px;color:#736450}
+#state:before{content:"";display:inline-block;background:currentColor;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:2px}
+#state.online{color:#108365}
+form{max-width:360px;margin:90px auto}
+h1{margin:0;font-size:26px}
+label{display:block;margin:12px 0 16px;color:#5a697e}
+input{width:100%;height:54px;text-align:center;border:1px solid #aab6c7;border-radius:7px;font:600 25px monospace;margin-bottom:16px;outline-color:#2466e5}
+button{justify-content:center;min-height:44px;gap:7px;padding:0 18px;border:0;border-radius:7px;font:inherit;font-weight:600;color:#205ac3;background:#eaf2ff;cursor:pointer}
+button:hover{background:#deebff}
+button:disabled{cursor:default;opacity:.58}
+.primary{color:white;background:#2663da}
+.primary:hover{background:#184eb8}
+form button{width:100%}
+#drop{display:flex;flex-direction:column;align-items:center;justify-content:center;margin:30px 0 0;min-height:225px;background:#f6f9fe;border:2px dashed #b2c8eb;border-radius:8px;gap:12px}
+#drop.over{background:#e7f1ff;border-color:#2663da}
+#drop>svg{width:46px;height:46px;color:#326edb;stroke-width:1.5}
+#drop button{min-width:164px}
+#drop small,small,#space,.meta{color:#637286;font-size:14px}
+#progress{padding:18px 0 0}
+#current{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#cancel{flex:none}
+progress{display:block;width:100%;height:7px;margin-top:8px;accent-color:#2663da}
+#notice{overflow-wrap:anywhere;color:#077556;margin:16px 0 0}
+#notice.error{color:#bc3643}
+h2{font-size:19px;margin:0}
+.title{margin-top:34px;border-bottom:1px solid #e4e9ef;padding-bottom:14px}
+#count{font-size:15px;color:#637286;margin-left:8px}
+#empty{text-align:center;margin:48px auto;color:#637286}
+#empty svg{width:36px;height:36px;display:block;margin:0 auto 8px;color:#8896ac}
+#files{padding-bottom:24px}
+.row{padding:16px 0;border-bottom:1px solid #ebedf1}
+.row>svg{height:32px;width:32px;color:#168873}
+.row.apk>svg{color:#316adc}
+.info{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600}
+.meta{margin-top:4px;font-size:13px;font-weight:400}
+.icon{width:44px;padding:0;background:none;color:#697487}
+.icon:hover{color:#bd3646;background:#fff0f2}
+@media(max-width:540px){
+ main,header{padding:0 16px}header{height:70px}strong{font-size:16px;gap:7px}
+ strong svg{width:30px;height:30px}#state,#space{font-size:12px}
+ #drop{margin-top:20px;min-height:186px}
+ #drop small{display:none}.row{gap:8px}.row>svg{width:26px}
+ .actions{gap:2px}.actions button:not(.icon){padding:0 12px}
+ h2{font-size:17px}.title{margin-top:26px}.meta{font-size:12px}
+}
+</style>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!-- Lucide icons, see LUCIDE-LICENSE.txt -->
+  <symbol id="tv" viewBox="0 0 24 24"><path d="m9 10 3-3 3 3M12 13V7M12 17v4M8 21h8"/><rect width="20" height="14" x="2" y="3" rx="2"/></symbol>
+  <symbol id="upload" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2zM14 2v5a1 1 0 0 0 1 1h5M12 12v6m3-3-3-3-3 3"/></symbol>
+  <symbol id="doc" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2zM14 2v5a1 1 0 0 0 1 1h5"/></symbol>
+  <symbol id="box" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73zM12 22V12M3.29 7 12 12 20.71 7M7.5 4.27l9 5.15"/></symbol>
+  <symbol id="trash" viewBox="0 0 24 24"><path d="M10 11v6M14 11v6M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+  <symbol id="tray" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+</svg>
+<header><strong><svg><use href="#tv"/></svg>TVInstallerFromWeb</strong><span id="state">未连接</span></header>
+<main>
+<form id="pair">
+  <h1>连接电视</h1>
+  <label for="code">输入电视屏幕上的 6 位连接码</label>
+  <input id="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" required>
+  <button id="connect" class="primary">连接</button>
+</form>
+<section id="send" hidden>
+  <div id="drop">
+    <svg><use href="#upload"/></svg>
+    <input hidden type="file" id="picker" multiple>
+    <button class="primary" id="choose">选择文件上传</button>
+    <small>或将 APK 和其他文件拖到这里</small>
+  </div>
+  <div id="progress" hidden>
+    <div class="line"><span id="current"></span><button id="cancel">取消</button></div>
+    <progress id="bar" max="100" value="0"></progress>
+  </div>
+</section>
+<p role="status" id="notice" hidden></p>
+<section id="received" hidden>
+  <div class="line title"><h2>已接收的文件<span id="count"></span></h2><span id="space"></span></div>
+  <div id="empty"><svg><use href="#tray"/></svg>暂无文件</div>
+  <div id="files"></div>
+</section>
+</main>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const fragment = location.hash.slice(1);
+let code = /^[0-9]{6}$/.test(fragment) ? fragment : '';
+try { code = code || sessionStorage.getItem('tv-code') || ''; } catch (_) {}
+if (fragment) history.replaceState(null, '', '/');
+let loading = false, busy = false, uploading = null, previous = '', available = 0, cancelled = false;
+function message(text, error = false) {
+  el('notice').hidden = !text;
+  el('notice').textContent = text;
+  el('notice').className = error ? 'error' : '';
+}
+function size(bytes) {
+  let i = 0;
+  while (bytes >= 1024 && i < 4) { bytes /= 1024; i++; }
+  return Number(bytes.toFixed(1)) + ' ' + ['B','KB','MB','GB','TB'][i];
+}
+function state(text, online) {
+  el('state').textContent = text;
+  el('state').className = online ? 'online' : '';
+}
+function request(path, file, id) {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open(path === 'files' ? 'GET' : 'POST', '/' + path);
+    xhr.setRequestHeader('X-TV-Code', code);
+    if (id) xhr.setRequestHeader('X-File-Id', id);
+    if (file) {
+      xhr.setRequestHeader('X-File-Name', encodeURIComponent(file.name));
+      uploading = xhr;
+      xhr.upload.onprogress = event => {
+        if (event.lengthComputable) el('bar').value = 100 * event.loaded / event.total;
+      };
+    } else xhr.timeout = 10000;
+    xhr.onerror = xhr.ontimeout = () => {
+      state('已断开', false);
+      reject(new Error('无法连接电视，请检查网络和接收状态'));
+    };
+    xhr.onabort = () => reject(new Error('上传已取消'));
+    xhr.onload = () => {
+      if (xhr.status === 401 || xhr.status === 429) {
+        code = '';
+        try { sessionStorage.removeItem('tv-code'); } catch (_) {}
+        el('pair').hidden = false;
+        el('send').hidden = el('received').hidden = true;
+        state('未连接', false);
+      }
+      if (xhr.status >= 200 && xhr.status < 300) resolve(xhr.responseText);
+      else reject(new Error(xhr.responseText || '操作失败'));
+    };
+    xhr.send(file || null);
+  });
+}
+function render(files) {
+  el('files').textContent = '';
+  el('empty').hidden = files.length !== 0;
+  el('count').textContent = files.length;
+  for (const file of files) {
+    const row = document.createElement('div');
+    row.className = file.apk ? 'row apk' : 'row';
+    row.innerHTML = '<svg><use href="' + (file.apk ? '#box' : '#doc') + '"/></svg>' +
+      '<div class="info"><div dir="auto"></div><div class="meta"></div></div>' +
+      '<div class="actions"><button>安装</button><button class="icon" title="删除" aria-label="删除"><svg><use href="#trash"/></svg></button></div>';
+    const info = row.querySelector('.info');
+    info.firstChild.textContent = file.name;
+    const date = new Date(file.time);
+    info.lastChild.textContent = size(file.size) + ' · ' + date.toLocaleString('zh-CN', {
+      month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false
+    });
+    const [install, remove] = row.querySelectorAll('button');
+    install.hidden = !file.apk;
+    install.onclick = () => operate('install', file, install);
+    remove.onclick = () => operate('delete', file, remove);
+    el('files').appendChild(row);
+  }
+}
+async function refresh() {
+  if (loading || !code) return;
+  loading = el('connect').disabled = true;
+  try {
+    const result = await request('files');
+    const data = JSON.parse(result);
+    available = data.available;
+    el('space').textContent = '可用 ' + size(available);
+    const ids = data.files.map(file => file.id).join(',');
+    if (ids !== previous || !el('pair').hidden) render(data.files);
+    previous = ids;
+    if (!el('pair').hidden || el('state').textContent === '已断开') message('');
+    try { sessionStorage.setItem('tv-code', code); } catch (_) {}
+    el('pair').hidden = true;
+    el('send').hidden = el('received').hidden = false;
+    state('已连接', true);
+  } catch (e) {
+    message(e.message, true);
+  } finally {
+    loading = el('connect').disabled = false;
+  }
+}
+async function operate(path, file, button) {
+  if (path === 'delete' && !confirm('从电视删除“' + file.name + '”？')) return;
+  button.disabled = true;
+  try {
+    message(await request(path, null, file.id));
+    await refresh();
+  } catch (e) {
+    message(e.message, true);
+  } finally {
+    button.disabled = false;
+  }
+}
+async function send(files) {
+  if (!files.length || busy || !code) return;
+  busy = el('choose').disabled = true;
+  cancelled = false;
+  el('progress').hidden = false;
+  message('');
+  let done = 0;
+  try {
+    for (const file of files) {
+      if (file.size > available) throw new Error('电视剩余空间不足');
+      el('bar').value = 0;
+      el('current').textContent = (done + 1) + '/' + files.length + '  ' + file.name;
+      await request('upload', file);
+      uploading = null;
+      done++;
+      available -= file.size;
+      if (done < files.length) {
+        await refresh();
+        if (!code) return;
+        if (cancelled) throw new Error('上传已取消');
+      }
+    }
+    message('已传送 ' + done + ' 个文件');
+  } catch (e) {
+    message((done ? '已传送 ' + done + ' 个文件，' : '') + e.message, true);
+  } finally {
+    uploading = null;
+    busy = el('choose').disabled = false;
+    el('progress').hidden = true;
+    await refresh();
+  }
+}
+el('pair').onsubmit = event => {
+  event.preventDefault();
+  code = el('code').value;
+  refresh();
+};
+el('choose').onclick = () => el('picker').click();
+el('picker').onchange = event => {
+  send(Array.from(event.target.files));
+  event.target.value = '';
+};
+el('cancel').onclick = () => {
+  cancelled = true;
+  if (uploading) uploading.abort();
+};
+document.ondragover = event => {
+  event.preventDefault();
+  el('drop').classList.add('over');
+};
+document.ondragleave = () => el('drop').classList.remove('over');
+document.ondrop = event => {
+  event.preventDefault();
+  el('drop').classList.remove('over');
+  if (!el('send').hidden) send(Array.from(event.dataTransfer.files));
+};
+refresh();
+setInterval(() => {
+  if (!document.hidden && !busy && el('pair').hidden) refresh();
+}, 3500);
+</script>
+</body>
+</html>

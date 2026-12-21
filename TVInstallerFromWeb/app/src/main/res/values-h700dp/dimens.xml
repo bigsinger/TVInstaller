@@ -1,0 +1,12 @@
+<resources>
+    <dimen name="edge">40dp</dimen>
+    <dimen name="gap">24dp</dimen>
+    <dimen name="title">32sp</dimen>
+    <dimen name="heading">26sp</dimen>
+    <dimen name="small">18sp</dimen>
+    <dimen name="body">21sp</dimen>
+    <dimen name="logo">52dp</dimen>
+    <dimen name="panel">400dp</dimen>
+    <dimen name="row">92dp</dimen>
+    <dimen name="file_icon">52dp</dimen>
+</resources>
