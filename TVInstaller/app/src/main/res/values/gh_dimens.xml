@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="gh_page_padding_horizontal">14dp</dimen>
+    <dimen name="gh_page_padding_vertical">10dp</dimen>
+    <dimen name="gh_content_gap">12dp</dimen>
+    <dimen name="gh_section_gap">6dp</dimen>
+
+    <dimen name="gh_shell_radius">24dp</dimen>
+    <dimen name="gh_panel_radius">20dp</dimen>
+    <dimen name="gh_card_radius">16dp</dimen>
+    <dimen name="gh_pill_radius">24dp</dimen>
+    <dimen name="gh_focus_stroke">3dp</dimen>
+    <dimen name="gh_normal_stroke">1dp</dimen>
+
+    <dimen name="gh_header_height">46dp</dimen>
+    <dimen name="gh_toolbar_height">52dp</dimen>
+    <dimen name="gh_button_height">40dp</dimen>
+    <dimen name="gh_button_min_width">52dp</dimen>
+    <dimen name="gh_button_padding_horizontal">9dp</dimen>
+    <dimen name="gh_panel_padding">10dp</dimen>
+    <dimen name="gh_card_padding_horizontal">18dp</dimen>
+    <dimen name="gh_card_padding_vertical">13dp</dimen>
+    <dimen name="gh_card_spacing">10dp</dimen>
+    <dimen name="gh_card_min_height">88dp</dimen>
+    <dimen name="gh_badge_padding_horizontal">10dp</dimen>
+    <dimen name="gh_web_focus_inset">3dp</dimen>
+    <dimen name="gh_progress_height">8dp</dimen>
+
+    <dimen name="gh_title_text">20sp</dimen>
+    <dimen name="gh_repo_title_text">18sp</dimen>
+    <dimen name="gh_body_text">15sp</dimen>
+    <dimen name="gh_repo_description_text">14sp</dimen>
+    <dimen name="gh_hint_text">12sp</dimen>
+    <dimen name="gh_subtitle_text">12sp</dimen>
+    <dimen name="gh_badge_text">12sp</dimen>
+</resources>

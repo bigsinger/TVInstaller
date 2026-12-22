@@ -1,0 +1,13 @@
+<resources>
+    <item name="status" type="id" />
+    <item name="toggle" type="id" />
+    <item name="list" type="id" />
+    <item name="qr" type="id" />
+    <item name="hint" type="id" />
+    <item name="address" type="id" />
+    <item name="code" type="id" />
+    <item name="count" type="id" />
+    <item name="space" type="id" />
+    <item name="transfer" type="id" />
+    <item name="empty" type="id" />
+</resources>

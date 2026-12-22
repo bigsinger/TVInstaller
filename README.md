@@ -1,22 +1,30 @@
 # TVInstaller
 
-在 Android 电视上安装 APK，有三种独立的方式。按文件所在的位置选择一个应用即可，三个应用也可以同时安装。
+**[下载 TVInstaller 合并版 1.0.0](./release/TVInstaller-release-1.0.0.apk?raw=true)**，在 Android 电视上只安装这一个 APK，即可使用 Samba、Web 和 GitHub。
 
-| 文件在哪里 | 推荐方式 | 下载 APK |
-| --- | --- | --- |
-| 手机、平板或电脑 | **Web（首选）**：浏览器直接上传，不需要 NAS 或额外客户端 | [TVInstallerFromWeb 1.0.0](./release/TVInstallerFromWeb-release-1.0.0.apk?raw=true) |
-| NAS 或电脑共享文件夹 | Samba：用电视遥控器浏览局域网共享目录 | [TVInstallerFromSamba 1.0.0](./release/TVInstallerFromSamba-release-1.0.0.apk?raw=true) |
-| GitHub 仓库 | GitHub：在电视上浏览项目并下载 APK | [TVInstallerFromGitHub 1.0.2](./release/TVInstallerFromGitHub-release-1.0.2.apk?raw=true) |
+顶部标签固定为 **Samba → Web → GitHub**。第一次启动直接进入 Samba，之后自动恢复上次选择的方式。用遥控器左右移动、按确定切换，按下进入当前页面操作。切换方式前请先完成 Web 上传，离开 Web 页面会关闭接收服务。
 
-首次使用需先把所选安装器装到电视上，可使用 U 盘或 ADB。后续安装 APK 时，按电视系统提示确认；部分设备需要先允许该来源安装未知应用。
+![合并版首页](./doc/tvsuite-samba-final.png)
 
-## 1. TVInstallerFromWeb：用浏览器上传（推荐）
+[合并版规格、页面截图与构建](./doc/TVInstaller-unified-spec.md) · [源码工程](./TVInstaller/)
+
+现在只维护 [TVInstaller](./TVInstaller/) 一个 Android 工程。旧独立版可以与新版共存，但保存的凭据、目录、收藏或文件不会自动迁移。
+
+| 文件在哪里 | 选择标签 |
+| --- | --- |
+| 手机、平板或电脑 | **Web（推荐）**：扫码或直接用浏览器上传 |
+| NAS 或电脑共享文件夹 | **Samba**：用电视遥控器浏览局域网共享目录 |
+| GitHub 仓库 | **GitHub**：在电视上浏览项目并下载 APK |
+
+首次使用可把上面的 APK 拷入 U 盘安装，或连接电视后在仓库根目录执行 `adb install -r release/TVInstaller-release-1.0.0.apk`。安装其他 APK 时按电视系统提示确认，部分设备需要先允许该来源安装未知应用。
+
+## 1. Web：用浏览器上传（推荐）
 
 手机或电脑上已经有 APK 时，直接把文件传给电视。只需要设备之间能通过局域网互访，不需要外网、云服务或 SMB 共享。
 
-![电视端的二维码、访问地址和接收列表](./doc/tvweb-tv.png)
+![电视端的二维码、访问地址和接收列表](./doc/tvsuite-web-final.png)
 
-1. **电视端**：将电视连接到家中的路由器（网线或 Wi-Fi 均可），打开 TVInstallerFromWeb，保持在“接收中”页面。
+1. **电视端**：将电视连接到家中的路由器（网线或 Wi-Fi 均可），切换到 Web 标签，保持在“接收中”页面。
 2. **手机或电脑**：扫描电视上的二维码直接连接；也可以在浏览器输入电视显示的完整 `http://地址:端口`，再输入 6 位连接码。请以实际屏幕为准，截图中的连接码已失效。
 3. **上传**：选择一个或多个 APK 或普通文件，电脑还支持拖放。每个文件传完后都会出现在电视和网页的列表里，同名文件自动编号。
 4. **安装或管理**：网页点击“安装”，或在电视上用遥控器选中 APK 并按确定键，再在电视系统界面确认。普通文件可在电视上打开，两端都可删除已接收的文件。
@@ -51,121 +59,39 @@ adb -s emulator-5554 forward --no-rebind tcp:18080 tcp:8080
 
 </details>
 
-## 2. TVInstallerFromSamba：浏览局域网共享
+## 2. Samba：浏览局域网共享
 
-把安卓电视变成「免 U 盘装 App」的利器——通过局域网 Samba 服务浏览并安装 APK。
+适用于已经在 NAS 或电脑上开启 SMB 共享的用户，不需要互联网。
 
-![](./screenshot/1.png)
+1. 进入 Samba 后自动扫描，已发现的设备可立即连接，也可选择“手动添加 IP”。
+2. 选择目标设备，输入用户名和密码。连接失败后可直接修改认证框内的内容重试。
+3. 在共享目录中选择 APK。应用下载到本地缓存后，调起系统安装器。
+4. 再次连接同一设备时优先打开上次目录；目录不可用则回到根目录。
 
-### 痛点
+[扫描、认证与目录浏览规格](./doc/TVInstaller-spec.md)
 
-安卓电视安装第三方 App 的常见困扰：U 盘来回插拔、自带商店应用不全、电视文件管理器不认 APK、远程安装工具频繁停更。
-
-### 方案
-
-```
-NAS (SMB共享)  ──── SMB协议 ────►  Android TV
-  /APK/                          SMB Installer
-  ├─ Kodi.apk                     1. 扫描局域网 SMB 服务
-  ├─ VLC.apk                      2. 浏览 APK 文件
-  ├─ 当贝.apk                     3. 下载到本地
-  └─ ...                          4. 调起系统安装
-```
-
-整个流程纯局域网完成，不需要互联网和云服务。
-
-### 快速开始
-
-#### 前提
-
-- Android 电视（Android 4.2+，API 17+）
-- 同一局域网内有开启 SMB 共享的 NAS 或电脑
-
-#### 安装 App
-
-```bash
-# 方式一：U 盘安装（仅第一次需要）
-下载 TVInstallerFromSamba-release-1.0.0.apk → 拷入 U 盘 → 电视上安装
-
-# 方式二：ADB 投送
-adb connect <电视IP>
-adb install TVInstallerFromSamba-release-1.0.0.apk
-```
-
-#### 连接 NAS
-
-1. 打开 App，自动扫描局域网内 SMB 设备（约 5-15 秒）
-2. 点击你的 NAS 设备
-3. 输入 SMB 用户名和密码（可勾选记住密码）
-4. 进入 APK 文件列表，选择要安装的 App
-
-### 功能
-
-- **局域网自动扫描** — 多线程并发探测 445 端口，实时展示发现的设备
-- **历史设备记忆** — 关闭 App 后自动记住已连接的设备和目录
-- **凭证加密存储** — AES-256 加密密码，不存明文
-- **APK 文件过滤** — 只显示文件夹和 .apk 文件，按修改时间降序排列
-- **下载+安装** — 流式下载到本地缓存，自动调起系统安装界面
-- **TV 遥控器适配** — 平台原生控件与显式焦点顺序，全程方向键+OK 完成操作
-
-### 兼容性
-
-| 系统版本 | 适配处理 |
-|---------|---------|
-| Android 4.2~6.0 | 直接 `Uri.fromFile()` |
-| Android 7.0+ | `FileProvider` 生成 content URI |
-| Android 8.0+ | 检查并引导"安装未知应用"权限 |
-| Android 10+ | 分区存储适配，使用外部缓存目录 |
-| Android TV | 平台控件焦点导航，全程遥控器操作 |
-
-### 项目结构
-
-```
-TVInstaller/
-├── doc/
-│   ├── TVInstaller-spec.md          # 技术规格书
-│   └── TVInstaller-prototype.html   # 交互原型 (TV/Phone)
-├── TVInstallerFromSamba/
-│   └── app/src/main/java/com/bigsinger/tvinstaller/
-│       ├── ui/
-│       │   ├── ScanActivity.java      # 主页面：设备扫描与列表
-│       │   └── FileListActivity.java  # 文件浏览页
-│       ├── net/
-│       │   ├── LanScanner.java        # 局域网 445 端口扫描
-│       │   └── SmbRepository.java     # JCIFS-NG SMB 操作封装
-│       ├── security/
-│       │   ├── Credential.java        # 凭证模型
-│       │   └── CredentialStore.java   # AES-256 加密存储
-│       ├── service/
-│       │   └── ApkDownloadService.java # 后台下载服务
-│       └── data/
-│           ├── DeviceHistoryStore.java # 历史设备持久化
-│           ├── DeviceInfo.java         # 设备信息模型
-│           └── SmbEntry.java           # SMB 条目模型
-└── README.md
-```
-
-### 技术栈
-
-- **开发语言**：Java 8
-- **最低 API**：17（Android 4.2）
-- **SMB 协议**：JCIFS-NG 2.1.8（纯 Java，支持 SMB v2/v3）
-- **TV 适配**：Android 平台原生控件，无 AndroidX/Kotlin/native 依赖
-- **密码加密**：AES-256/CBC/PKCS5Padding
-
-### 构建
-
-用 Android Studio 打开 `TVInstallerFromSamba/` 目录，Gradle sync 后直接 Build。
-
-### License
-
-基于 JCIFS-NG（GPLv2）构建，应用主体代码按 GPLv2 发布。
-
-
-## 3. TVInstallerFromGitHub：从 GitHub 下载
+## 3. GitHub：从 GitHub 下载
 
 在电视上浏览预设或收藏的 GitHub 仓库，选择 Release 中的 APK 下载并安装。预设同步和 APK 下载支持多线路自动切换，需要互联网连接。
 
-[功能与技术规格](./doc/TVInstallerFromGitHub-spec.md)
+![GitHub 仓库与浏览器](./doc/tvsuite-github-final.png)
 
-![](./screenshot/2.png)
+[GitHub 功能与技术规格](./doc/TVInstallerFromGitHub-spec.md)
+
+## 构建
+
+使用 JDK 17 和 Android SDK 35。克隆仓库后，用 Android Studio 打开 `TVInstaller/` 目录，保留同级 `data/config.txt` 作为内置 GitHub 预设。也可在仓库根目录执行：
+
+```powershell
+cd TVInstaller
+.\gradlew.bat testReleaseUnitTest :app:lintRelease :app:assembleRelease
+```
+
+- `app`：唯一应用模块，包含启动入口、标签切换和 GitHub 功能。
+- `samba`、`web`：内部 Android 库模块，分别提供局域网共享浏览和网页接收功能，不生成独立 APK。
+- 产物：`TVInstaller/app/build/outputs/apk/release/TVInstaller-release-1.0.0.apk`。
+- 兼容 Android 4.2+（API 17），使用 Java 8 和原生 Android 控件，无 AndroidX、Kotlin 或本地 SO。
+
+## License
+
+应用主体代码按 GPLv2 发布。

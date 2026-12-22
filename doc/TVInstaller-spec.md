@@ -1,4 +1,6 @@
-# 安卓电视三方应用安装助手 - 技术开发规格书 (Spec)
+# TVInstaller · Samba 技术开发规格书
+
+Samba 是[合并版](TVInstaller-unified-spec.md)的默认标签。扫描、共享目录浏览与下载位于 `TVInstaller/samba` 库模块，随主应用一起构建。
 
 **纯原生Android (Java) | 支持Android 4.2+ | TV/手机双端适配**
 
@@ -8,8 +10,8 @@
 
 | 项目             | 内容                                                         |
 | :--------------- | :----------------------------------------------------------- |
-| **项目名称**     | SMB Installer (SMB安装助手)                                  |
-| **包名**         | `com.bigsinger.tvinstaller`                                  |
+| **模块名称** | TVInstaller · Samba |
+| **应用 ID** | `com.bigsinger.tvsuite`（Samba 库命名空间为 `com.bigsinger.tvinstaller`） |
 | **目标设备**     | Android TV (遥控器) + Android手机 (触屏)                     |
 | **最低系统**     | **Android 4.2 (API 17)**                                     |
 | **目标系统**     | Android 4.2 ~ Android 14 (API 34)                            |
@@ -75,8 +77,8 @@
 | 步骤            | 详细设计                                                     |
 | :-------------- | :----------------------------------------------------------- |
 | **1. 点击APK**  | 点击文件列表中的 `.apk` 条目，弹出 `AlertDialog` 确认框："确定安装 [文件名] 吗？" |
-| **2. 后台下载** | 启动 **`IntentService`** (或 `Service` + `HandlerThread`) 进行下载，避免被Activity生命周期中断。 • 输入流：`smbFile.getInputStream()` • 输出流：`FileOutputStream` 写入外部缓存目录 (`/sdcard/Android/data/com.yourcompany/cache/download/`)。 |
-| **3. 进度反馈** | 通过 `LocalBroadcastManager` 发送进度广播，Activity接收后更新 **ProgressDialog** (或自定义进度条)。 |
+| **2. 后台下载** | `ApkDownloadService` 从 SMB 读取 APK，写入应用专用外部缓存的 `download/` 目录，外部缓存不可用时回退到内部缓存。 |
+| **3. 进度反馈** | 下载服务通过 `Intent.setPackage(getPackageName())` 限定本应用接收进度、成功和失败广播，页面据此更新状态。 |
 | **4. 调起安装** | 下载完成后，关闭进度对话框。使用内置纯 Java `InstallFileProvider` 生成 APK content URI，并设置 `FLAG_GRANT_READ_URI_PERMISSION`；Android 8.0+ 检查 `canRequestPackageInstalls()`，必要时跳转到安装未知应用设置页。 |
 | **5. 安装结果** | 安装完成后系统会广播 `ACTION_PACKAGE_ADDED`，但无需处理。若安装失败，Toast提示错误信息。 |
 
@@ -87,7 +89,7 @@
 | 系统版本            | 适配点                                       | 实现方式                                                     |
 | :------------------ | :------------------------------------------- | :----------------------------------------------------------- |
 | **Android 4.2~4.4** | 无 `FileProvider`，直接使用 `Uri.fromFile()` | 通过 `Build.VERSION.SDK_INT` 判断，< 24 走旧逻辑。           |
-| **Android 5.0~6.0** | 动态权限申请 (存储权限)                      | 使用 `ActivityCompat.requestPermissions()` 申请 `WRITE_EXTERNAL_STORAGE`。 |
+| **Android 4.2~4.3** | 应用专用外部缓存 | 仅在 API 17~18 声明 `WRITE_EXTERNAL_STORAGE`，Android 4.4 起无需申请该权限。 |
 | **Android 7.0+**    | 禁止 `file://` URI                           | 使用内置 `InstallFileProvider` 生成 content URI，并添加 `FLAG_GRANT_READ_URI_PERMISSION`。 |
 | **Android 8.0+**    | 安装未知来源限制                             | 检查 `canRequestPackageInstalls()`，若不满足则跳转至 `Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES`。 |
 | **Android 10+**     | 分区存储限制                                 | 下载目录使用 `getExternalCacheDir()` (属于App私有目录，无需额外权限)。 |

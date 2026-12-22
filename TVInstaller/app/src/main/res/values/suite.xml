@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">TVInstaller</string>
+    <string name="webview_unavailable">无法打开 GitHub 浏览器，请检查系统 WebView。</string>
+    <style name="SuiteTheme" parent="android:style/Theme.Holo.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">#111419</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:textColor">#F7F9FC</item>
+    </style>
+    <style name="SambaTheme" parent="android:style/Theme.Black.NoTitleBar.Fullscreen">
+        <item name="android:windowBackground">@color/bg_app</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+    <style name="ModeTab">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">@dimen/tab_height</item>
+        <item name="android:layout_marginEnd">4dp</item>
+        <item name="android:paddingLeft">@dimen/tab_inset</item>
+        <item name="android:paddingRight">@dimen/tab_inset</item>
+        <item name="android:minWidth">@dimen/tab_width</item>
+        <item name="android:background">@drawable/tab_background</item>
+        <item name="android:textColor">@color/tab_label</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">@dimen/tab_size</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:gravity">center</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+    <dimen name="tab_height">38dp</dimen>
+    <dimen name="tab_inset">12dp</dimen>
+    <dimen name="tab_width">64dp</dimen>
+    <dimen name="tab_size">15sp</dimen>
+</resources>

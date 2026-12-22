@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#111419"
+    android:keepScreenOn="true"
+    android:orientation="vertical"
+    android:padding="@dimen/edge">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/gap"
+            android:text="@string/app_name"
+            android:textColor="#F7F9FC"
+            android:textSize="@dimen/title"
+            android:textStyle="bold" />
+        <include layout="@layout/mode_tabs" />
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+        <TextView
+            android:id="@+id/status"
+            style="@style/Label.Muted"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:maxWidth="98dp"
+            android:layout_marginEnd="@dimen/gap" />
+        <Button
+            android:id="@+id/toggle"
+            style="@style/Label"
+            android:background="@drawable/bg_item"
+            android:paddingLeft="@dimen/gap"
+            android:paddingRight="@dimen/gap"
+            android:minHeight="@dimen/tab_height"
+            android:nextFocusLeft="@id/githubTab"
+            android:nextFocusDown="@id/list"
+            android:text="@string/stop" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:baselineAligned="false"
+        android:layout_marginTop="@dimen/gap">
+
+        <LinearLayout
+            android:layout_width="@dimen/panel"
+            android:layout_height="match_parent"
+            android:background="@drawable/panel"
+            android:padding="@dimen/gap"
+            android:gravity="center"
+            android:orientation="vertical">
+            <ImageView
+                android:id="@+id/qr"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:scaleType="fitCenter"
+                android:contentDescription="@string/qr" />
+            <TextView
+                android:id="@+id/hint"
+                style="@style/Label.Muted"
+                android:gravity="center"
+                android:layout_marginTop="@dimen/gap"
+                android:text="@string/hint" />
+            <TextView
+                android:id="@+id/address"
+                style="@style/Label"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/code"
+                style="@style/Label"
+                android:layout_marginTop="5dp"
+                android:textColor="#87B7FF"
+                android:textSize="@dimen/heading"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginStart="@dimen/edge"
+            android:orientation="vertical">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical">
+                <TextView
+                    android:id="@+id/count"
+                    style="@style/Label"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:text="@string/list_title"
+                    android:textStyle="bold"
+                    android:textSize="@dimen/heading" />
+                <TextView
+                    android:id="@+id/space"
+                    style="@style/Label.Muted" />
+            </LinearLayout>
+            <TextView
+                android:id="@+id/transfer"
+                style="@style/Label"
+                android:layout_width="match_parent"
+                android:layout_marginTop="@dimen/gap"
+                android:ellipsize="middle"
+                android:singleLine="true"
+                android:textColor="#78DAB3"
+                android:visibility="gone" />
+            <ListView
+                android:id="@+id/list"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginTop="@dimen/gap"
+                android:nextFocusUp="@id/toggle"
+                android:divider="@android:color/transparent"
+                android:dividerHeight="6dp"
+                android:listSelector="@android:color/transparent" />
+            <LinearLayout
+                android:id="@+id/empty"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical">
+                <ImageView
+                    android:contentDescription="@null"
+                    android:layout_width="62dp"
+                    android:layout_height="62dp"
+                    android:src="@drawable/inbox" />
+                <TextView
+                    style="@style/Label.Muted"
+                    android:layout_marginTop="@dimen/gap"
+                    android:text="@string/empty" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

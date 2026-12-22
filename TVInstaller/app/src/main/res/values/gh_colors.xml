@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- GitHub dark theme tokens from the approved specification. -->
+    <color name="gh_bg_app">#0D1117</color>
+    <color name="gh_bg_panel">#161B22</color>
+    <color name="gh_bg_panel_elevated">#21262D</color>
+    <color name="gh_bg_panel_focused">#1C2333</color>
+    <color name="gh_border">#30363D</color>
+    <color name="gh_text_primary">#E6EDF3</color>
+    <color name="gh_text_bright">#F0F6FC</color>
+    <color name="gh_text_secondary">#8B949E</color>
+    <color name="gh_text_muted">#6E7681</color>
+    <color name="gh_focus">#58A6FF</color>
+    <color name="gh_action_green">#238636</color>
+    <color name="gh_action_green_pressed">#2EA043</color>
+    <color name="gh_warning">#D29922</color>
+    <color name="gh_danger">#F85149</color>
+    <color name="gh_browser_background">#FFFFFF</color>
+    <color name="gh_browser_scrim">#F6F8FA</color>
+    <color name="gh_transparent">#00000000</color>
+</resources>

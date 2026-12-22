@@ -1,0 +1,4 @@
+<resources>
+    <integer name="gh_list_weight">4</integer>
+    <integer name="gh_browser_weight">6</integer>
+</resources>

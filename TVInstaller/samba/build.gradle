@@ -1,0 +1,17 @@
+plugins {
+    id 'com.android.library'
+}
+
+android {
+    namespace 'com.bigsinger.tvinstaller'
+    compileSdk 35
+    defaultConfig {
+        minSdk 17
+        consumerProguardFiles 'proguard-rules.pro'
+    }
+}
+
+dependencies {
+    implementation 'eu.agno3.jcifs:jcifs-ng:2.1.8'
+    implementation 'org.slf4j:slf4j-nop:1.7.32'
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Keep controls comfortably readable on large and 4K TV density buckets. -->
+    <dimen name="gh_page_padding_horizontal">20dp</dimen>
+    <dimen name="gh_page_padding_vertical">12dp</dimen>
+    <dimen name="gh_content_gap">16dp</dimen>
+    <dimen name="gh_header_height">52dp</dimen>
+    <dimen name="gh_toolbar_height">56dp</dimen>
+    <dimen name="gh_button_height">42dp</dimen>
+    <dimen name="gh_button_min_width">90dp</dimen>
+    <dimen name="gh_panel_padding">12dp</dimen>
+    <dimen name="gh_card_padding_horizontal">20dp</dimen>
+    <dimen name="gh_card_padding_vertical">15dp</dimen>
+    <dimen name="gh_card_min_height">98dp</dimen>
+</resources>

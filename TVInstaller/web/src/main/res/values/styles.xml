@@ -1,0 +1,12 @@
+<resources>
+    <style name="Label">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">@dimen/body</item>
+        <item name="android:textColor">#F7F9FC</item>
+    </style>
+    <style name="Label.Muted">
+        <item name="android:textSize">@dimen/small</item>
+        <item name="android:textColor">#ABB6C7</item>
+    </style>
+</resources>

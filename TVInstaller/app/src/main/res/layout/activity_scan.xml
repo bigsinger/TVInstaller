@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_app"
+    android:orientation="vertical"
+    android:padding="@dimen/edge">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="@dimen/tab_height"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/gap"
+            android:text="@string/app_name"
+            android:textColor="#F7F9FC"
+            android:textSize="@dimen/title"
+            android:textStyle="bold" />
+        <include layout="@layout/mode_tabs" />
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/statusBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_badge"
+            android:text="扫描中"
+            android:textColor="@color/accent"
+            android:textSize="@dimen/sub_text" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/page_gap"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="SMB"
+            android:textColor="@color/accent"
+            android:textSize="@dimen/smb_mark"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/scanMessage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/page_gap"
+            android:gravity="center"
+            android:text="@string/scan_running"
+            android:textColor="@color/text_secondary"
+            android:textSize="@dimen/body_text" />
+
+        <ProgressBar
+            android:id="@+id/scanProgress"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="10dp"
+            android:layout_marginTop="@dimen/page_gap"
+            android:indeterminate="false"
+            android:max="100"
+            android:progress="0" />
+
+        <TextView
+            android:id="@+id/scanCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/page_gap"
+            android:text="已发现 0 个设备"
+            android:textColor="@color/text_muted"
+            android:textSize="@dimen/sub_text" />
+    </LinearLayout>
+
+    <ScrollView
+        android:id="@+id/deviceScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/page_gap"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:focusable="true"
+        android:nextFocusDown="@id/manualIpButton">
+
+        <LinearLayout
+            android:id="@+id/deviceList"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+    </ScrollView>
+
+    <TextView
+        android:id="@+id/emptyText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:padding="6dp"
+        android:text="扫描到设备或添加历史设备后，可直接选择连接"
+        android:textColor="@color/text_muted"
+        android:textSize="@dimen/sub_text" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/manualIpButton"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_button_secondary"
+            android:focusable="true"
+            android:minWidth="132dp"
+            android:nextFocusUp="@id/deviceScroll"
+            android:nextFocusRight="@id/refreshButton"
+            android:text="@string/manual_ip"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/button_text" />
+
+        <Button
+            android:id="@+id/refreshButton"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:layout_marginLeft="@dimen/page_gap"
+            android:layout_marginStart="@dimen/page_gap"
+            android:background="@drawable/bg_button_primary"
+            android:focusable="true"
+            android:minWidth="110dp"
+            android:nextFocusUp="@id/deviceScroll"
+            android:nextFocusLeft="@id/manualIpButton"
+            android:text="@string/refresh"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/button_text" />
+    </LinearLayout>
+</LinearLayout>

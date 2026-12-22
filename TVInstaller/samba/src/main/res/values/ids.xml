@@ -1,0 +1,11 @@
+<resources>
+    <item name="statusBadge" type="id" />
+    <item name="scanMessage" type="id" />
+    <item name="scanProgress" type="id" />
+    <item name="scanCount" type="id" />
+    <item name="deviceScroll" type="id" />
+    <item name="deviceList" type="id" />
+    <item name="emptyText" type="id" />
+    <item name="manualIpButton" type="id" />
+    <item name="refreshButton" type="id" />
+</resources>

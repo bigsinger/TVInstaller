@@ -1,0 +1,8 @@
+<resources>
+    <string name="list_title">已接收的文件</string>
+    <string name="qr">扫码连接电视</string>
+    <string name="hint">同一局域网内扫码或访问</string>
+    <string name="empty">等待上传文件</string>
+    <string name="stop">暂停接收</string>
+    <string name="start">开启接收</string>
+</resources>

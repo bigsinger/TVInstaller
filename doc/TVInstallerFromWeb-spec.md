@@ -1,10 +1,10 @@
-# TVInstallerFromWeb · 产品规格
+# TVInstaller · Web 局域网接收规格
 
 版本 1.0.0 · Android TV 局域网接收器
 
 ## 使用流程
 
-1. 在电视上打开 TVInstallerFromWeb。手机或电脑与电视接入同一个允许设备互访的局域网，可用 Wi-Fi 或网线。
+1. 在电视上打开 TVInstaller，选择 Web 标签。手机或电脑与电视接入同一个允许设备互访的局域网，可用 Wi-Fi 或网线。
 2. 手机扫描电视上的二维码直接连接。也可在浏览器输入电视显示的完整 HTTP 地址，再输入 6 位连接码。连接码仅当次有效。
 3. 选择一个或多个文件，电脑也可拖入网页。上传进度在两端显示，接收完成的文件出现在列表中，同名文件自动编号，不覆盖旧文件。
 4. 在网页点 APK 旁的“安装”，或用遥控器选择电视列表条目，按确定键选“安装”。电视系统弹出安装确认界面，首次使用可能需允许该来源。上传不会自动安装。
@@ -19,7 +19,7 @@
 
 ### 电视端
 
-![电视端](tvweb-tv.png)
+![电视端](tvsuite-web-final.png)
 
 ### 手机浏览器布局
 
@@ -31,7 +31,7 @@
 
 ## 实现约束
 
-- 与 TVInstallerFromSamba、TVInstallerFromGitHub 同级，独立工程、包名 `com.bigsinger.tvweb`、独立存储。Android 4.2+（minSdk 17），targetSdk 34，Java 8、平台原生控件，支持 Leanback 入口，无 AndroidX、Kotlin 和本地库。
+- [合并版](TVInstaller-unified-spec.md) 的 `web` 库模块，命名空间 `com.bigsinger.tvweb`，由 `app` 中的 Web 标签进入。应用 ID 为 `com.bigsinger.tvsuite`。Android 4.2+（minSdk 17），targetSdk 34，Java 8、平台原生控件，无 AndroidX、Kotlin 和本地库。
 - 使用 NanoHTTPD 2.3.1 和 ZXing Core 3.3.3。二维码在电视本地生成，网页、图标及脚本随包提供，不访问外部服务。
 - 仅支持私有 IPv4 局域网，首选活动网卡，约 4 秒检测一次网络变化；按顺序尝试 8080 至 8089。服务随前台页面启动，离开页面停止；跳转系统设置、安装器或外部查看器时最多保留 2 分钟，返回时按需重新启动。
 - 二维码包含地址和 URL 片段中的连接码。网页读取后清理片段，以请求头传递连接码，标签页内可复用。限制来源、Host 和连接数，不允许跨站调用。30 秒内连续累计 10 次错误后临时限流。
@@ -53,7 +53,7 @@
 
 ## 构建与验证
 
-在 `TVInstallerFromWeb` 目录使用 JDK 17、Android SDK 35，执行 `gradlew.bat testReleaseUnitTest lintRelease assembleRelease`。构建使用国内 Maven 镜像、R8 和资源压缩，沿用同级项目的本地签名配置。发布文件：`release/TVInstallerFromWeb-release-1.0.0.apk`。
+在 `TVInstaller` 目录执行 `.\gradlew.bat :web:testReleaseUnitTest` 可单独测试接收器。Web 模块不生成独立 APK，构建与安装见[合并版规格](TVInstaller-unified-spec.md#工程与兼容)。
 
 - 自动化：5 组测试覆盖鉴权、限流、上传内容、列表、安装请求、同名文件、非法名称、过大或不完整上传、删除与过期 ID。
 - 雷电 Android 9：安装 Release、识别二维码、接收和删除、遥控器操作、暂停重开、文件持久化、从网页调起系统安装确认后取消。未覆盖所有厂商的未知来源授权页面。

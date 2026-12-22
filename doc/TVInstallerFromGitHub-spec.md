@@ -1,22 +1,22 @@
-# TV Installer from GitHub · 产品规范文档 (Spec)
+# TVInstaller · GitHub 功能规格
 
-> 版本 v1.0.2 | 最后更新: 2026-08-06 | 状态: 已实现并完成模拟器验证
+> 原独立版 v1.0.2 的功能已并入 [TVInstaller 合并版](TVInstaller-unified-spec.md) 的 `app` 模块，应用 ID 为 `com.bigsinger.tvsuite`。
 
 ---
 
 ## 1. 产品概述
 
 ### 1.1 产品定位
-**TV Installer from GitHub** 是一款运行于 Android TV 平台的工具类应用。其核心价值在于：
+**GitHub** 是 TVInstaller 的第三个标签，提供以下功能：
 
 - 通过 **GitHub** 仓库浏览、查找并下载 **APK 安装包**
 - 一键完成 **APK 安装**，实现从代码仓库到电视应用落地的闭环
 - 面向 TV 大屏场景，**全遥控器操作**，交互路径极简
 
 ### 1.2 核心场景
-1. 用户打开应用，浏览预配置的仓库列表或个人收藏
+1. 用户选择 GitHub 标签，浏览预配置的仓库列表或个人收藏
 2. 进入仓库后，通过遥控器快速遍历文件和 release 资源
-3. 定位到 `.apk` 文件，点击 OK 触发下载 → 自动安装
+3. 定位到 `.apk` 文件，点击 OK 触发下载，确认后调用系统安装器
 4. 其他文件（源码、文档等）以内嵌浏览器方式预览
 
 ### 1.3 目标用户
@@ -45,13 +45,13 @@
 ```
 ┌─────────────────────────────────────────────────┐
 │                    UI 层 (TV Leanback)           │
-│   - 仓库列表 (RecyclerView + 焦点管理)           │
+│   - 仓库列表 (ListView + 焦点管理)               │
 │   - WebView 容器 (全屏/分屏)                    │
 │   - 下载/安装进度 Toast/Dialog                  │
 └─────────────────┬───────────────────────────────┘
                     │
 ┌─────────────────▼───────────────────────────────┐
-│              业务逻辑层 (ViewModel / Presenter)   │
+│              业务逻辑层 (Activity / Service)      │
 │   - 数据源管理 (预配置 + 收藏 双源合并)          │
 │   - 同步服务 (拉取 raw 配置)                     │
 │   - 下载管理 (队列/状态/重试)                    │
@@ -69,7 +69,7 @@
 ### 2.3 关键约束
 - **不解析 GitHub 网页 DOM**：所有内容展示通过 WebView 完成，仅封装遥控器按键映射。这样即使 GitHub 前端更新，应用依然可用。
 - **数据源分离**：预配置列表通过 raw 文件更新，收藏列表本地持久化，两者互不干扰。
-- **下载路径**：APK 下载至 `/sdcard/Android/data/com.tvig.installer/cache/`，安装完成后自动清理。
+- **下载路径**：APK 下载至应用专用缓存的 `apks/` 目录。下次应用进程启动时清理已下载完成的 APK。
 
 ### 2.4 国内网络自动加速
 - 配置同步与 APK 下载统一通过 `GitHubRouteManager` 生成候选线路。
@@ -112,10 +112,10 @@
 
 | 类型 | 来源 | 存储位置 | 更新方式 |
 |------|------|----------|----------|
-| **预配置 (Preset)** | 开发者维护的 raw 文件 (GitHub) | `/data/data/com.tvig.installer/files/preset.txt` | 用户手动点击“同步”拉取 |
+| **预配置 (Preset)** | 开发者维护的 raw 文件 (GitHub) | `files/config.txt` | 用户手动点击“同步”拉取 |
 | **收藏 (Favorite)** | 用户主动收藏 | `SharedPreferences` | 用户点击 MENU 增删 |
 
-### 4.2 预配置数据格式 (preset.txt)
+### 4.2 预配置数据格式 (config.txt)
 - **编码**：UTF-8
 - **每行一条**，格式如下：
   ```
@@ -149,8 +149,8 @@
 ### 5.1 同步 (Sync)
 - **入口**：列表页顶部 “同步” 按钮
 - **行为**：
-  1. 使用自动线路列表请求预设的 raw 地址（如 `https://raw.githubusercontent.com/xxx/preset.txt`）
-  2. 下载并覆盖本地 `preset.txt`
+  1. 使用自动线路列表请求预设的 raw 地址（如 `https://raw.githubusercontent.com/bigsinger/TVInstaller/refs/heads/main/data/config.txt`）
+  2. 下载并覆盖本地 `config.txt`
   3. 重新加载列表
 - **失败处理**：逐条切换中转线路和 GitHub 原站；全部失败后保留旧数据并使用内置配置。
 
@@ -252,7 +252,7 @@
 ## 9. 附录
 
 ### 9.1 预配置文件维护指南
-- 开发者需在 GitHub 上维护一个公开仓库，存放 `preset.txt`
+- 开发者需在 GitHub 上维护一个公开仓库，存放 `config.txt`
 - 更新后用户端点击“同步”即可生效
 - 建议每季度审核一次列表有效性
 
